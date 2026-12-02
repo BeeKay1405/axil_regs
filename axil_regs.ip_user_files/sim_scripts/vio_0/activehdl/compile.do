@@ -1,0 +1,17 @@
+transcript off
+onbreak {quit -force}
+onerror {quit -force}
+transcript on
+
+vlib work
+vlib activehdl/xil_defaultlib
+
+vmap xil_defaultlib activehdl/xil_defaultlib
+
+vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" "+incdir+../../../../axil_regs.gen/sources_1/ip/vio_0/hdl/verilog" "+incdir+../../../../axil_regs.gen/sources_1/ip/vio_0/hdl" -l xil_defaultlib \
+"../../../../axil_regs.gen/sources_1/ip/vio_0/sim/vio_0.v" \
+
+
+vlog -work xil_defaultlib \
+"glbl.v"
+

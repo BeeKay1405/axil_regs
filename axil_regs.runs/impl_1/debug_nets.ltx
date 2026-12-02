@@ -1,0 +1,1130 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "100000000"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "u_ila",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "C30A833047BA52038DBC7E3E3214D902",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "RREADY",
+                                        "isBus": false,
+                                        "parentNetId": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 1,
+                                "rightIndex": 1,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "RVALID",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 2,
+                                "rightIndex": 2,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "ARREADY",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 3,
+                                "rightIndex": 3,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "ARVALID",
+                                        "isBus": false,
+                                        "parentNetId": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 4,
+                                "rightIndex": 4,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "BREADY",
+                                        "isBus": false,
+                                        "parentNetId": 4
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 5,
+                                "rightIndex": 5,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "BVALID",
+                                        "isBus": false,
+                                        "parentNetId": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 6,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 6,
+                                "rightIndex": 6,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "WREADY",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 7,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 7,
+                                "rightIndex": 7,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "WVALID",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 8,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 8,
+                                "rightIndex": 8,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "AWREADY",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe0",
+                                "id": 9,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 9,
+                                "rightIndex": 9,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "AWVALID",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 10,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "AWADDR",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "AWADDR[31]"
+                                            },
+                                            {
+                                                "name": "AWADDR[30]"
+                                            },
+                                            {
+                                                "name": "AWADDR[29]"
+                                            },
+                                            {
+                                                "name": "AWADDR[28]"
+                                            },
+                                            {
+                                                "name": "AWADDR[27]"
+                                            },
+                                            {
+                                                "name": "AWADDR[26]"
+                                            },
+                                            {
+                                                "name": "AWADDR[25]"
+                                            },
+                                            {
+                                                "name": "AWADDR[24]"
+                                            },
+                                            {
+                                                "name": "AWADDR[23]"
+                                            },
+                                            {
+                                                "name": "AWADDR[22]"
+                                            },
+                                            {
+                                                "name": "AWADDR[21]"
+                                            },
+                                            {
+                                                "name": "AWADDR[20]"
+                                            },
+                                            {
+                                                "name": "AWADDR[19]"
+                                            },
+                                            {
+                                                "name": "AWADDR[18]"
+                                            },
+                                            {
+                                                "name": "AWADDR[17]"
+                                            },
+                                            {
+                                                "name": "AWADDR[16]"
+                                            },
+                                            {
+                                                "name": "AWADDR[15]"
+                                            },
+                                            {
+                                                "name": "AWADDR[14]"
+                                            },
+                                            {
+                                                "name": "AWADDR[13]"
+                                            },
+                                            {
+                                                "name": "AWADDR[12]"
+                                            },
+                                            {
+                                                "name": "AWADDR[11]"
+                                            },
+                                            {
+                                                "name": "AWADDR[10]"
+                                            },
+                                            {
+                                                "name": "AWADDR[9]"
+                                            },
+                                            {
+                                                "name": "AWADDR[8]"
+                                            },
+                                            {
+                                                "name": "AWADDR[7]"
+                                            },
+                                            {
+                                                "name": "AWADDR[6]"
+                                            },
+                                            {
+                                                "name": "AWADDR[5]"
+                                            },
+                                            {
+                                                "name": "AWADDR[4]"
+                                            },
+                                            {
+                                                "name": "AWADDR[3]"
+                                            },
+                                            {
+                                                "name": "AWADDR[2]"
+                                            },
+                                            {
+                                                "name": "AWADDR[1]"
+                                            },
+                                            {
+                                                "name": "AWADDR[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 11,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "WDATA",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "WDATA[31]"
+                                            },
+                                            {
+                                                "name": "WDATA[30]"
+                                            },
+                                            {
+                                                "name": "WDATA[29]"
+                                            },
+                                            {
+                                                "name": "WDATA[28]"
+                                            },
+                                            {
+                                                "name": "WDATA[27]"
+                                            },
+                                            {
+                                                "name": "WDATA[26]"
+                                            },
+                                            {
+                                                "name": "WDATA[25]"
+                                            },
+                                            {
+                                                "name": "WDATA[24]"
+                                            },
+                                            {
+                                                "name": "WDATA[23]"
+                                            },
+                                            {
+                                                "name": "WDATA[22]"
+                                            },
+                                            {
+                                                "name": "WDATA[21]"
+                                            },
+                                            {
+                                                "name": "WDATA[20]"
+                                            },
+                                            {
+                                                "name": "WDATA[19]"
+                                            },
+                                            {
+                                                "name": "WDATA[18]"
+                                            },
+                                            {
+                                                "name": "WDATA[17]"
+                                            },
+                                            {
+                                                "name": "WDATA[16]"
+                                            },
+                                            {
+                                                "name": "WDATA[15]"
+                                            },
+                                            {
+                                                "name": "WDATA[14]"
+                                            },
+                                            {
+                                                "name": "WDATA[13]"
+                                            },
+                                            {
+                                                "name": "WDATA[12]"
+                                            },
+                                            {
+                                                "name": "WDATA[11]"
+                                            },
+                                            {
+                                                "name": "WDATA[10]"
+                                            },
+                                            {
+                                                "name": "WDATA[9]"
+                                            },
+                                            {
+                                                "name": "WDATA[8]"
+                                            },
+                                            {
+                                                "name": "WDATA[7]"
+                                            },
+                                            {
+                                                "name": "WDATA[6]"
+                                            },
+                                            {
+                                                "name": "WDATA[5]"
+                                            },
+                                            {
+                                                "name": "WDATA[4]"
+                                            },
+                                            {
+                                                "name": "WDATA[3]"
+                                            },
+                                            {
+                                                "name": "WDATA[2]"
+                                            },
+                                            {
+                                                "name": "WDATA[1]"
+                                            },
+                                            {
+                                                "name": "WDATA[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 12,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "ARADDR",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "ARADDR[31]"
+                                            },
+                                            {
+                                                "name": "ARADDR[30]"
+                                            },
+                                            {
+                                                "name": "ARADDR[29]"
+                                            },
+                                            {
+                                                "name": "ARADDR[28]"
+                                            },
+                                            {
+                                                "name": "ARADDR[27]"
+                                            },
+                                            {
+                                                "name": "ARADDR[26]"
+                                            },
+                                            {
+                                                "name": "ARADDR[25]"
+                                            },
+                                            {
+                                                "name": "ARADDR[24]"
+                                            },
+                                            {
+                                                "name": "ARADDR[23]"
+                                            },
+                                            {
+                                                "name": "ARADDR[22]"
+                                            },
+                                            {
+                                                "name": "ARADDR[21]"
+                                            },
+                                            {
+                                                "name": "ARADDR[20]"
+                                            },
+                                            {
+                                                "name": "ARADDR[19]"
+                                            },
+                                            {
+                                                "name": "ARADDR[18]"
+                                            },
+                                            {
+                                                "name": "ARADDR[17]"
+                                            },
+                                            {
+                                                "name": "ARADDR[16]"
+                                            },
+                                            {
+                                                "name": "ARADDR[15]"
+                                            },
+                                            {
+                                                "name": "ARADDR[14]"
+                                            },
+                                            {
+                                                "name": "ARADDR[13]"
+                                            },
+                                            {
+                                                "name": "ARADDR[12]"
+                                            },
+                                            {
+                                                "name": "ARADDR[11]"
+                                            },
+                                            {
+                                                "name": "ARADDR[10]"
+                                            },
+                                            {
+                                                "name": "ARADDR[9]"
+                                            },
+                                            {
+                                                "name": "ARADDR[8]"
+                                            },
+                                            {
+                                                "name": "ARADDR[7]"
+                                            },
+                                            {
+                                                "name": "ARADDR[6]"
+                                            },
+                                            {
+                                                "name": "ARADDR[5]"
+                                            },
+                                            {
+                                                "name": "ARADDR[4]"
+                                            },
+                                            {
+                                                "name": "ARADDR[3]"
+                                            },
+                                            {
+                                                "name": "ARADDR[2]"
+                                            },
+                                            {
+                                                "name": "ARADDR[1]"
+                                            },
+                                            {
+                                                "name": "ARADDR[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 13,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "RDATA",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "RDATA[31]"
+                                            },
+                                            {
+                                                "name": "RDATA[30]"
+                                            },
+                                            {
+                                                "name": "RDATA[29]"
+                                            },
+                                            {
+                                                "name": "RDATA[28]"
+                                            },
+                                            {
+                                                "name": "RDATA[27]"
+                                            },
+                                            {
+                                                "name": "RDATA[26]"
+                                            },
+                                            {
+                                                "name": "RDATA[25]"
+                                            },
+                                            {
+                                                "name": "RDATA[24]"
+                                            },
+                                            {
+                                                "name": "RDATA[23]"
+                                            },
+                                            {
+                                                "name": "RDATA[22]"
+                                            },
+                                            {
+                                                "name": "RDATA[21]"
+                                            },
+                                            {
+                                                "name": "RDATA[20]"
+                                            },
+                                            {
+                                                "name": "RDATA[19]"
+                                            },
+                                            {
+                                                "name": "RDATA[18]"
+                                            },
+                                            {
+                                                "name": "RDATA[17]"
+                                            },
+                                            {
+                                                "name": "RDATA[16]"
+                                            },
+                                            {
+                                                "name": "RDATA[15]"
+                                            },
+                                            {
+                                                "name": "RDATA[14]"
+                                            },
+                                            {
+                                                "name": "RDATA[13]"
+                                            },
+                                            {
+                                                "name": "RDATA[12]"
+                                            },
+                                            {
+                                                "name": "RDATA[11]"
+                                            },
+                                            {
+                                                "name": "RDATA[10]"
+                                            },
+                                            {
+                                                "name": "RDATA[9]"
+                                            },
+                                            {
+                                                "name": "RDATA[8]"
+                                            },
+                                            {
+                                                "name": "RDATA[7]"
+                                            },
+                                            {
+                                                "name": "RDATA[6]"
+                                            },
+                                            {
+                                                "name": "RDATA[5]"
+                                            },
+                                            {
+                                                "name": "RDATA[4]"
+                                            },
+                                            {
+                                                "name": "RDATA[3]"
+                                            },
+                                            {
+                                                "name": "RDATA[2]"
+                                            },
+                                            {
+                                                "name": "RDATA[1]"
+                                            },
+                                            {
+                                                "name": "RDATA[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 14,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "RRESP",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "RRESP[1]"
+                                            },
+                                            {
+                                                "name": "RRESP[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 15,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 2,
+                                "rightIndex": 3,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "BRESP",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "BRESP[1]"
+                                            },
+                                            {
+                                                "name": "BRESP[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 16,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 4,
+                                "rightIndex": 7,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "WSTRB",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "WSTRB[3]"
+                                            },
+                                            {
+                                                "name": "WSTRB[2]"
+                                            },
+                                            {
+                                                "name": "WSTRB[1]"
+                                            },
+                                            {
+                                                "name": "WSTRB[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 17,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "ARPROT",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "ARPROT[2]"
+                                            },
+                                            {
+                                                "name": "ARPROT[1]"
+                                            },
+                                            {
+                                                "name": "ARPROT[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 18,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 3,
+                                "rightIndex": 5,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "AWPROT",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "AWPROT[2]"
+                                            },
+                                            {
+                                                "name": "AWPROT[1]"
+                                            },
+                                            {
+                                                "name": "AWPROT[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 19,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "step_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "step_1[2]"
+                                            },
+                                            {
+                                                "name": "step_1[1]"
+                                            },
+                                            {
+                                                "name": "step_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "VIO_V2",
+                        "name": "u_vio",
+                        "spec": "labtools_vio_v3",
+                        "ipName": "vio",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 1,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "407D14E81CC958EF8C2E354D7BF170FD",
+                        "pins": [
+                            {
+                                "name": "probe_in0",
+                                "id": 20,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "pass",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in1",
+                                "id": 21,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "fail",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in2",
+                                "id": 22,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "err_count",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "err_count[7]"
+                                            },
+                                            {
+                                                "name": "err_count[6]"
+                                            },
+                                            {
+                                                "name": "err_count[5]"
+                                            },
+                                            {
+                                                "name": "err_count[4]"
+                                            },
+                                            {
+                                                "name": "err_count[3]"
+                                            },
+                                            {
+                                                "name": "err_count[2]"
+                                            },
+                                            {
+                                                "name": "err_count[1]"
+                                            },
+                                            {
+                                                "name": "err_count[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in3",
+                                "id": 23,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "busy",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in4",
+                                "id": 24,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "test_done",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in5",
+                                "id": 25,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "step",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "step[2]"
+                                            },
+                                            {
+                                                "name": "step[1]"
+                                            },
+                                            {
+                                                "name": "step[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_out0",
+                                "id": 26,
+                                "type": "DATA",
+                                "direction": "OUT",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "start_test",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_out1",
+                                "id": 27,
+                                "type": "DATA",
+                                "direction": "OUT",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "rst_req",
+                                        "isBus": false
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "parent_nets": [
+                    {
+                        "id": 0,
+                        "name": "u_master/RREADY",
+                        "state_reg": [
+                            {
+                                "name": "u_master/FSM_onehot_state_reg[2]",
+                                "states": [
+                                    {
+                                        "name": "IDLE",
+                                        "val": "000001"
+                                    },
+                                    {
+                                        "name": "WR_RESP",
+                                        "val": "010000"
+                                    },
+                                    {
+                                        "name": "RD_DATA",
+                                        "val": "000100"
+                                    },
+                                    {
+                                        "name": "DONE",
+                                        "val": "000010"
+                                    },
+                                    {
+                                        "name": "RD_ADDR",
+                                        "val": "001000"
+                                    },
+                                    {
+                                        "name": "WR_SEND",
+                                        "val": "100000"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 3,
+                        "name": "u_master/ARVALID",
+                        "state_reg": [
+                            {
+                                "name": "u_master/FSM_onehot_state_reg[2]",
+                                "states": [
+                                    {
+                                        "name": "IDLE",
+                                        "val": "000001"
+                                    },
+                                    {
+                                        "name": "WR_RESP",
+                                        "val": "010000"
+                                    },
+                                    {
+                                        "name": "RD_DATA",
+                                        "val": "000100"
+                                    },
+                                    {
+                                        "name": "DONE",
+                                        "val": "000010"
+                                    },
+                                    {
+                                        "name": "RD_ADDR",
+                                        "val": "001000"
+                                    },
+                                    {
+                                        "name": "WR_SEND",
+                                        "val": "100000"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 4,
+                        "name": "u_master/BREADY",
+                        "state_reg": [
+                            {
+                                "name": "u_master/FSM_onehot_state_reg[4]",
+                                "states": [
+                                    {
+                                        "name": "IDLE",
+                                        "val": "000001"
+                                    },
+                                    {
+                                        "name": "WR_RESP",
+                                        "val": "010000"
+                                    },
+                                    {
+                                        "name": "RD_DATA",
+                                        "val": "000100"
+                                    },
+                                    {
+                                        "name": "DONE",
+                                        "val": "000010"
+                                    },
+                                    {
+                                        "name": "RD_ADDR",
+                                        "val": "001000"
+                                    },
+                                    {
+                                        "name": "WR_SEND",
+                                        "val": "100000"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 5,
+                        "name": "u_slave/BVALID",
+                        "state_reg": [
+                            {
+                                "name": "u_slave/FSM_onehot_wstate_reg[0]",
+                                "states": [
+                                    {
+                                        "name": "W_IDLE",
+                                        "val": "00001"
+                                    },
+                                    {
+                                        "name": "W_RESP",
+                                        "val": "00010"
+                                    },
+                                    {
+                                        "name": "W_WRITE",
+                                        "val": "00100"
+                                    },
+                                    {
+                                        "name": "HAVE_DATA",
+                                        "val": "01000"
+                                    },
+                                    {
+                                        "name": "HAVE_ADDR",
+                                        "val": "10000"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
