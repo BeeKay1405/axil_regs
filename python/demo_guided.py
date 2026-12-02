@@ -8,7 +8,7 @@ demo_guided.py - a talk-through demo of the AXI4-Lite design, one step at a time
 Each step prints what is about to happen, does it over the UART, and checks the
 answer. Before the steps marked [ILA] you can arm the ILA (trigger: AWVALID = 1,
 or ARVALID = 1 for reads) so the waveform of exactly that command is captured.
-Watch the 7-segment display: SW2..SW0 = register (0-3 = A, 4-7 = B), SW3 = upper half.
+Watch the 16 LEDs (binary): SW2..SW0 = register (0-3 = A, 4-7 = B), SW3 = upper half.
 """
 import sys
 from axil_bridge import AxilBridge, repl
@@ -55,12 +55,12 @@ def main():
     print("   registers:", ["0x%08X" % v for v in b.model])
 
     step("1. One write, one read  [ILA]",
-         "Write 0xDEADBEEF to B[0] (address 0x10). The display shows it when SW = 100.\n"
+         "Write 0xDEADBEEF to B[0] (address 0x10). The LEDs show it when SW = 0100 (BEEF) or 1100 (DEAD).\n"
          "On the ILA you will see AW and W accepted together, then BVALID/BREADY.")
     pause("arm the ILA on AWVALID = 1, then press Enter")
     r = b.write(0x10, 0xDEADBEEF)
     expect("write response is OKAY", r.resp, 0)
-    pause("look at the 7-segment display, then press Enter")
+    pause("look at the LEDs, then press Enter")
     r = b.read(0x10)
     expect("read back B[0]", r.data, 0xDEADBEEF)
 

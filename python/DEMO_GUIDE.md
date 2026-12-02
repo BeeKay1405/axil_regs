@@ -7,22 +7,24 @@ Status when this was written: the new UART/Python path passed static checks and 
 | Where | What |
 |---|---|
 | Laptop (Python window or GUI) | You type a write/read; the reply and the register contents appear |
-| Board 7-segment display | The real value stored in the slave register chosen with the switches |
-| Board LEDs | LD0 = self-test pass, LD1 = self-test fail |
+| Board LEDs (16) | The real bits stored in the slave register chosen with the switches (binary), or the self-test status with SW15 = 1 |
 | Vivado Hardware Manager, ILA | The AXI wires for the command you just sent |
 | Vivado Hardware Manager, VIO | Self-test start/reset and pass/fail/err_count |
 
-Switches: **SW2..SW0** choose the register (000-011 = A[0..3] at 0x00-0x0C, 100-111 = B[0..3] at 0x10-0x1C). **SW3** = 0 shows the lower 16 bits, 1 the upper 16 bits. Example: `0xDEADBEEF` in B[0] shows `BEEF` with SW = 0100 and `DEAD` with SW = 1100.
+Switches: **SW2..SW0** choose the register (000-011 = A[0..3] at 0x00-0x0C, 100-111 = B[0..3] at 0x10-0x1C). **SW3** = 0 shows bits 15..0 on LD15..LD0, 1 shows bits 31..16 (LD15 = leftmost = top bit). Example: `0xDEADBEEF` in B[0] lights `1011 1110 1110 1111` (BEEF) with SW = 0100 and `1101 1110 1010 1101` (DEAD) with SW = 1100.
+**SW15 = 1** switches the LEDs to the self-test status: LD15 pass, LD14 fail, LD13 busy, LD12 test_done, LD10..LD8 step, LD7..LD0 err_count.
+
+Simplest way to drive it: `python axil_menu.py` (number menu, no commands to remember).
 
 ## First run (do this once, before the demo)
 
 1. Vivado Tcl Console: `source C:/FPGA/axil_regs/scripts/add_sources.tcl`
 2. Run the simulations: `run_sim.bat tb_bridge`, then `tb_slave`, `tb_master`, `tb_top`. All four must end with `ALL TESTS PASSED`.
-3. Run Synthesis, open the synthesized design, `source C:/FPGA/axil_regs/scripts/set_pins.tcl`, Ctrl+S. **Compare the pin numbers with the Digilent Basys-3 master XDC** (switches, UART B18/A18, 7-segment).
+3. Run Synthesis, open the synthesized design, `source C:/FPGA/axil_regs/scripts/set_pins.tcl`, Ctrl+S. **Compare the pin numbers with the Digilent Basys-3 master XDC** (switches, UART B18/A18, 16 LEDs).
 4. Generate the bitstream, program the board (same micro-USB cable as before).
 5. Device Manager -> Ports: note the `USB Serial Port (COMx)`.
 6. `pip install pyserial`, then from `C:\FPGA\axil_regs\python`: `python test_axil_bridge.py` (checks the Python side) and `python axil_bridge.py COMx`.
-7. At the prompt: `w 0x10 0xDEADBEEF`, `r 0x10`, `dump`, `test`. Set SW = 0100 and check the display shows `BEEF`.
+7. At the prompt: `w 0x10 0xDEADBEEF`, `r 0x10`, `dump`, `test`. Set SW = 0100 and check the LEDs show `BEEF` (1011 1110 1110 1111).
 
 ## Running the demo
 
@@ -46,7 +48,7 @@ What a write looks like on the wire (same as the earlier ILA capture): `AWVALID`
 ## Demo flow that works well (about 5 minutes)
 
 1. **Idea**: three blocks (sequencer/Python = who decides, master = protocol, slave = registers), joined only by the AXI wires.
-2. **Write, read, display**: `w 0x10 0xDEADBEEF`; show the display (the register itself, not a reply from Python).
+2. **Write, read, display**: `w 0x10 0xDEADBEEF`; show the LEDs (the register itself, not a reply from Python).
 3. **ILA**: arm, send one write, point at the handshake edge (VALID and READY both 1).
 4. **Orders**: send `together`, `aw`, `w` writes with the ILA armed each time; same result, different waveform.
 5. **Byte strobes**: write `0x11223344`, then `0xEEEEEEEE` with strobe `0101`; read gives `0x11EE33EE`.
@@ -61,8 +63,8 @@ What a write looks like on the wire (same as the earlier ILA capture): `AWVALID`
 |---|---|
 | `no valid reply from the board` | Wrong COM port; old bitstream (programmed without the bridge); another program holds the port; board not programmed after power-up |
 | Replies are wrong or garbled | Baud must be 115200, 8N1, no flow control (`axil_bridge.py` already does this); check uart_rx / uart_tx pins are not swapped (the pin names are from the FPGA's point of view) |
-| Display dark or wrong digits | Segment/anode pins; Basys-3 display is active low (already handled in `seg7.v`) |
-| Display shows a different value than Python read | Check SW2..SW0 and SW3 |
+| LEDs dark or wrong | LED/switch pins (run `set_pins.tcl` after synthesis, then Ctrl+S); SW15 must be 0 for the register view |
+| LEDs show a different value than Python read | Check SW2..SW0, SW3 and SW15 |
 | Self-test never finishes | Press the VIO reset (`rst_req` 1 then 0) and retry; check `err_count` in the VIO |
 | Old behaviour needed quickly | Program `C:\FPGA\backup_v1_working_before_python\top.bit` (the version that already worked) |
 
@@ -71,12 +73,12 @@ What a write looks like on the wire (same as the earlier ILA capture): `AWVALID`
 * **Why does the master never wait for READY before raising VALID?** The AXI spec forbids a source waiting for READY; if both sides waited for each other the bus would deadlock. `tb_master` has a responder that withholds READY until it sees the other VALID, and the master passes it.
 * **Why are AW and W separate?** They are independent channels so a master can send address and data at different times; the slave must handle any order. Step 1 and step 5 of the self-test and the order buttons show this.
 * **What is WSTRB?** One bit per data byte; only strobed bytes are written. `0101` changes bytes 2 and 0 only.
-* **How do you know the slave really stored it?** The display reads the slave's register bank through a separate read-only debug port, not through AXI.
+* **How do you know the slave really stored it?** The LEDs read the slave's register bank through a separate read-only debug port, not through AXI.
 * **What does SLVERR mean here?** The address is outside the 8 registers or not word-aligned; the slave still completes the handshake but writes nothing and answers 2.
 * **Where is the CPU?** The Basys-3 (Artix-7) has none. The laptop plays that role through the UART bridge; on a Zynq board (PYNQ) the ARM CPU would drive an AXI4-Lite port directly in the same way.
 * **What is verified?** Four self-checking testbenches in xsim (slave, master, whole chain, UART bridge), the self-test on the board, and the ILA capture.
 
 ## Files
 
-`C:\FPGA\axil_regs\python\`: `axil_bridge.py`, `demo_guided.py`, `axil_gui.py`, `axil_demo.ipynb`, `test_axil_bridge.py`, `DEMO_GUIDE.md`.
-RTL in `axil_regs.srcs\sources_1\new`: `top.v`, `axil_core.v`, `cmd_bridge.v`, `uart_rx.v`, `uart_tx.v`, `seg7.v`, `axil_slave_regs.v` (changed: debug port), `axil_master.v`, `test_sequencer.v` (unchanged).
+`C:\FPGA\axil_regs\python\`: `axil_menu.py` (simple menu), `axil_bridge.py`, `demo_guided.py`, `axil_gui.py`, `axil_demo.ipynb`, `test_axil_bridge.py`, `DEMO_GUIDE.md`.
+RTL in `axil_regs.srcs\sources_1\new`: `top.v`, `axil_core.v`, `cmd_bridge.v`, `uart_rx.v`, `uart_tx.v`, `axil_slave_regs.v` (changed: debug port), `axil_master.v`, `test_sequencer.v` (unchanged).

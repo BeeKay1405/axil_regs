@@ -6,24 +6,26 @@
 //   vio_0     : start_test / rst_req out, pass / fail / err_count / busy /
 //               test_done / step in
 //   ila_0     : watches all 19 AXI signals + step (never drives anything)
-//   seg7      : shows 16 bits of one slave register (sw[2:0] = which register,
-//               sw[3] = 0 lower half / 1 upper half)
+//   LEDs      : the 16 LEDs show bits straight from the slave's register bank
+//               sw[15] = 0 : register view
+//                   sw[2:0] = which register (0-3 = A[0..3], 4-7 = B[0..3])
+//                   sw[3]   = 0 bits 15..0 / 1 bits 31..16   (led[15] = MSB of the half)
+//               sw[15] = 1 : status view
+//                   led[15]=pass led[14]=fail led[13]=busy led[12]=test_done
+//                   led[10:8]=step  led[7:0]=err_count
 //
-// Ports: clk (100 MHz), sw[3:0], led[1:0] (led[0] = pass, led[1] = fail),
-//        uart_rx / uart_tx (USB cable to the PC), seg[6:0], dp, an[3:0]
+// Ports: clk (100 MHz), sw[15:0], led[15:0],
+//        uart_rx / uart_tx (USB cable to the PC)
 // Reset: ARESETn is held low for 16 clocks after configuration, and also
 //        whenever the VIO output rst_req is 1. vio_0 and ila_0 run on clk
 //        directly, so they stay alive while the AXI logic is in reset.
 //==============================================================================
 module top (
     input  wire       clk,
-    input  wire [3:0] sw,
-    output wire [1:0] led,
+    input  wire [15:0] sw,
+    output wire [15:0] led,
     input  wire       uart_rx,
-    output wire       uart_tx,
-    output wire [6:0] seg,
-    output wire       dp,
-    output wire [3:0] an
+    output wire       uart_tx
 );
 
     //--------------------------------------------------------------------------
@@ -69,16 +71,12 @@ module top (
     );
 
     //--------------------------------------------------------------------------
-    // LEDs and 7-segment display
+    // LEDs: register bits (real hardware values) or core status
     //--------------------------------------------------------------------------
-    assign led[0] = pass;
-    assign led[1] = fail;
+    wire [15:0] reg_half = sw[3] ? dbg_data[31:16] : dbg_data[15:0];
+    wire [15:0] status_w = {pass, fail, busy, test_done, 1'b0, step, err_count};
 
-    seg7 u_seg (
-        .clk(clk),
-        .value(sw[3] ? dbg_data[31:16] : dbg_data[15:0]),
-        .seg(seg), .an(an), .dp(dp)
-    );
+    assign led = sw[15] ? status_w : reg_half;
 
     //--------------------------------------------------------------------------
     // VIO  (instantiation copied from vio_0.veo)

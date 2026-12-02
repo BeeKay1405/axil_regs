@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="aksha" Host="BEEKS" Pid="39904" HostCore="24" HostMemory="016886128640">
-    </Process>
-</ProcessHandle>
